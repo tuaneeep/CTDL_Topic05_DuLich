@@ -1,6 +1,6 @@
 # Topic 05 – Quản lý tuyến tham quan và địa điểm du lịch
 
-Bài tập lớn Cấu trúc dữ liệu và giải thuật, viết bằng C++17. Chương trình console quản lý đồ thị vô hướng có trọng số bằng danh sách kề, hỗ trợ duyệt, tìm kiếm, xếp hạng và tìm đường.
+Bài tập lớn Cấu trúc dữ liệu và giải thuật, viết bằng C++. Chương trình console quản lý đồ thị vô hướng có trọng số bằng danh sách kề, hỗ trợ duyệt, tìm kiếm, xếp hạng và tìm đường.
 
 ## Chức năng
 
