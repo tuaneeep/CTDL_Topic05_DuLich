@@ -1,0 +1,249 @@
+% !TeX program = xelatex
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper,twoside]{article}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,inner=3.5cm,outer=2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english,vietnamese]{babel}
+\setmainfont{TeX Gyre Termes}
+\usepackage{fontsize}
+\changefontsize[18pt]{13pt}
+\usepackage{graphicx,amsmath,amssymb,booktabs,tabularx,array,longtable,float}
+\usepackage{enumitem,titlesec,titletoc,caption,chngcntr,listings,xcolor,tikz,hyperref}
+\usetikzlibrary{calc}
+\setlist[itemize]{label=-}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue!70!black,pdftitle={Bao cao CTDL va GT - Topic 05}}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\titleformat{\section}[block]{\centering\Large\bfseries}{CHƯƠNG \thesection.\ }{0pt}{\MakeUppercase}
+\titleformat{\subsection}[block]{\large\bfseries}{\thesubsection\ }{0pt}{}
+\titlecontents{section}[0em]{\addvspace{6pt}\bfseries}{CHƯƠNG \thecontentslabel.\ }{}{\titlerule*[0.5pc]{.}\contentspage}
+\captionsetup[figure]{labelsep=period,font=it}
+\captionsetup[table]{labelsep=period,font=bf}
+\lstset{language=C++,basicstyle=\ttfamily\small,breaklines=true,frame=single,numbers=left,numberstyle=\tiny,showstringspaces=false}
+\newcommand{\reportimage}[3]{%
+  \begin{figure}[H]\centering
+  \IfFileExists{#1}{\includegraphics[width=.95\textwidth,height=.65\textheight,keepaspectratio]{#1}}{\fbox{Thiếu ảnh \texttt{\detokenize{#1}}}}
+  \caption{#2}\label{#3}\end{figure}}
+\begin{document}
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+\draw[line width=2pt] ($(current page.north west)+(2.5cm,-1.8cm)$) rectangle ($(current page.south east)+(-1.5cm,1.8cm)$);
+\draw[line width=.6pt] ($(current page.north west)+(2.65cm,-1.95cm)$) rectangle ($(current page.south east)+(-1.65cm,1.95cm)$);
+\end{tikzpicture}
+\centering
+{\large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\
+{\large\bfseries TRƯỜNG ĐIỆN – ĐIỆN TỬ}\par
+\IfFileExists{logo_hust.png}{\includegraphics[width=2.2cm]{logo_hust.png}}{\rule{0pt}{2.2cm}}\par
+{\Large\bfseries BÁO CÁO BÀI TẬP LỚN}\par
+{\Large\bfseries HỌC PHẦN: CẤU TRÚC DỮ LIỆU VÀ GIẢI THUẬT}\par
+\vspace{1cm}
+{\huge\bfseries TOPIC 05}\par
+{\LARGE\bfseries QUẢN LÝ TUYẾN THAM QUAN VÀ ĐỊA ĐIỂM DU LỊCH}\par
+\vspace{1.5cm}
+\begin{tabular}{ll}
+Sinh viên thực hiện & Đỗ Hữu Tuấn -- 20232600\\
+ & Nguyễn Thị Nhàn -- 20232591\\
+ & Đỗ Nguyễn Mai Linh -- 202411953\\
+ & Nguyễn Anh Thư -- 202412008\\
+Ngôn ngữ & C++17
+\end{tabular}
+\vfill
+Hà Nội, 12/2026
+\end{titlepage}
+\pagenumbering{roman}
+\section*{LỜI CẢM ƠN}
+Nhóm chúng em xin cảm ơn giảng viên học phần Cấu trúc dữ liệu và giải thuật đã hướng dẫn phương pháp tổ chức dữ liệu và phân tích thuật toán. Qua đề tài, nhóm có cơ hội vận dụng kiến thức đồ thị, tìm kiếm và sắp xếp vào chương trình C++.
+\clearpage
+\section*{TÓM TẮT ĐỀ TÀI}
+\addcontentsline{toc}{section}{TÓM TẮT ĐỀ TÀI}
+Đề tài xây dựng chương trình quản lý địa điểm du lịch và tuyến tham quan bằng đồ thị vô hướng có trọng số. Danh sách kề lưu các tuyến với khoảng cách và thời gian di chuyển. Chương trình hỗ trợ quản lý địa điểm, tuyến, duyệt BFS/DFS, kiểm tra liên thông, tìm kiếm, xếp hạng bằng Selection Sort và tìm đường bằng Dijkstra. Dữ liệu được lưu và đọc từ tệp văn bản.
+\clearpage
+\section*{BẢNG PHÂN CÔNG}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule Thành viên & MSSV & Nhiệm vụ\\ \midrule
+Đỗ Hữu Tuấn & 20232600 & Cấu trúc đồ thị, quản lý đỉnh và cạnh, tổng hợp báo cáo\\
+Nguyễn Thị Nhàn & 20232591 & Queue, Stack, BFS, DFS, liên thông và lưu đồ\\
+Đỗ Nguyễn Mai Linh & 202411953 & Tìm kiếm, Selection Sort, mô phỏng và Big-O\\
+Nguyễn Anh Thư & 202412008 & Menu, dữ liệu mẫu, kiểm thử và ảnh demo\\
+\bottomrule
+\end{tabularx}
+\clearpage
+\tableofcontents
+\clearpage\listoffigures
+\clearpage\listoftables
+\clearpage
+\section*{DANH MỤC KÝ HIỆU}
+\begin{tabularx}{\textwidth}{l X}
+\toprule BFS & Duyệt theo chiều rộng\\
+DFS & Duyệt theo chiều sâu\\
+$G=(V,E)$ & Đồ thị với tập đỉnh và tập cạnh\\
+$\deg(u)$ & Bậc của đỉnh $u$\\
+$O(\cdot)$ & Ký hiệu cận trên tiệm cận\\ \bottomrule
+\end{tabularx}
+\clearpage
+\pagenumbering{arabic}
+\section{TỔNG QUAN ĐỀ TÀI}
+\subsection{Đặt vấn đề}
+Điều phối viên du lịch cần quản lý địa điểm, tuyến kết nối và khả năng di chuyển giữa các địa điểm. Mô hình đồ thị cho phép biểu diễn mạng lưới và áp dụng các thuật toán duyệt, tìm đường.
+\subsection{Mục tiêu và phạm vi}
+Nhóm xây dựng chương trình console C++17 với danh sách kề, tìm kiếm tuyến tính, Selection Sort, BFS và DFS. Dijkstra và lưu/đọc tệp là các chức năng bổ sung. Số địa điểm tối đa là \texttt{MAX\_DIEM}. Chức năng quản lý lịch trình nhiều điểm thuộc hướng phát triển.
+\clearpage
+\section{PHÂN TÍCH VÀ MÔ HÌNH DỮ LIỆU}
+\subsection{Mô hình đồ thị}
+Mỗi địa điểm là một đỉnh. Mỗi tuyến là một cạnh hai chiều với khoảng cách và thời gian không âm. DD04 trong dữ liệu mẫu là đỉnh cô lập.
+\reportimage{diagrams/01_do_thi.png}{Đồ thị dữ liệu mẫu}{fig:graph}
+\subsection{Cấu trúc dữ liệu}
+\begin{lstlisting}
+struct DiaDiem { string maDD, ten, loai; float diemDanhGia; };
+struct NodeKe { int chiSoKe; float khoangCach, thoiGian; NodeKe* next; };
+struct DoThi { DiaDiem dsDiem[MAX_DIEM]; NodeKe* dsKe[MAX_DIEM]; int soDiem; };
+\end{lstlisting}
+\begin{table}[H]\centering
+\caption{Các trường dữ liệu}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule Trường & Kiểu & Ý nghĩa\\ \midrule
+maDD & string & Mã duy nhất\\
+ten & string & Tên địa điểm\\
+loai & string & Loại địa điểm\\
+diemDanhGia & float & Điểm từ 0 đến 5\\
+chiSoKe & int & Chỉ số đỉnh kề\\
+khoangCach & float & Khoảng cách km\\
+thoiGian & float & Thời gian phút\\
+next & NodeKe* & Nút tiếp theo\\
+soDiem & int & Số đỉnh hiện có\\ \bottomrule
+\end{tabularx}
+\end{table}
+\reportimage{diagrams/02_danh_sach_ke.png}{Danh sách kề của đồ thị mẫu}{fig:adj}
+Mỗi tuyến được lưu ở hai danh sách kề tương ứng với hai đầu mút. Khi xóa đỉnh, chương trình xóa các nút liên quan, cập nhật chỉ số và dồn mảng địa điểm.
+\clearpage
+\section{THIẾT KẾ VÀ CÀI ĐẶT THUẬT TOÁN}
+\subsection{Quản lý đồ thị}
+Thêm địa điểm kiểm tra mã rỗng, mã trùng và giới hạn số đỉnh. Thêm tuyến kiểm tra hai mã tồn tại, khác nhau, trọng số không âm và cạnh chưa có. Xóa tuyến loại bỏ nút kề ở cả hai đầu.
+\subsection{BFS}
+BFS dùng hàng đợi FIFO. Đánh dấu đỉnh đầu và đưa vào hàng đợi. Mỗi lượt lấy một đỉnh ra, ghi kết quả và đưa các đỉnh kề chưa thăm vào hàng đợi sau khi đánh dấu.
+\reportimage{diagrams/03_bfs.png}{Lưu đồ BFS}{fig:bfs}
+\begin{table}[H]\centering\caption{Mô phỏng BFS từ DD01}
+\begin{tabularx}{\textwidth}{c X X}
+\toprule Bước & Lấy ra & Hàng đợi sau xử lý\\ \midrule
+0 & -- & DD01\\
+1 & DD01 & DD02\\
+2 & DD02 & DD03\\
+3 & DD03 & Rỗng\\ \bottomrule
+\end{tabularx}\end{table}
+\subsection{DFS}
+DFS dùng ngăn xếp. Chương trình theo dõi cạnh kề tiếp theo của mỗi đỉnh trên ngăn xếp. Khi gặp đỉnh chưa thăm, chương trình đánh dấu và đẩy vào ngăn xếp. Khi hết cạnh, đỉnh trên cùng được lấy ra.
+\reportimage{diagrams/04_dfs.png}{Lưu đồ DFS}{fig:dfs}
+Từ DD01, ngăn xếp lần lượt chứa DD01, rồi DD01 và DD02, sau đó DD01, DD02 và DD03. Thuật toán quay lui đến khi ngăn xếp rỗng. BFS và DFS có cùng thứ tự trên dữ liệu mẫu dạng chuỗi.
+\subsection{Liên thông}
+Thực hiện BFS từ A để kiểm tra B có được đánh dấu. Để liệt kê thành phần liên thông, lặp BFS từ mỗi đỉnh chưa thăm. Dữ liệu mẫu có hai thành phần gồm DD01, DD02, DD03 và DD04.
+\subsection{Tìm kiếm tuyến tính}
+Tìm theo mã bằng cách so sánh lần lượt các phần tử. Trả về chỉ số khi trùng, hoặc $-1$ khi hết mảng. Tìm theo tên kiểm tra từ khóa trong tên từng địa điểm.
+\reportimage{diagrams/05_tim_kiem.png}{Lưu đồ tìm kiếm theo mã}{fig:search}
+Tìm DD03 trong mảng DD01, DD02, DD03, DD04 cần ba phép so sánh và trả về chỉ số 2.
+\subsection{Selection Sort}
+Mỗi lượt chọn điểm đánh giá lớn nhất trong phần chưa sắp xếp rồi đổi vào vị trí đầu phần đó. Chương trình sao chép mảng để giữ nguyên chỉ số của đồ thị.
+\reportimage{diagrams/06_selection_sort.png}{Lưu đồ Selection Sort}{fig:sort}
+\begin{table}[H]\centering\caption{Mô phỏng sắp xếp giảm dần}
+\begin{tabularx}{\textwidth}{l X}
+\toprule Lượt & Dãy điểm\\ \midrule
+Ban đầu & 4.8, 4.7, 4.9, 4.5\\
+1 & 4.9, 4.7, 4.8, 4.5\\
+2 & 4.9, 4.8, 4.7, 4.5\\ \bottomrule
+\end{tabularx}\end{table}
+\subsection{Dijkstra}
+Khởi tạo chi phí đỉnh đầu bằng 0, các đỉnh khác bằng vô cùng. Chọn đỉnh chưa xử lý có chi phí nhỏ nhất và cập nhật các đỉnh kề theo $d[v]=\min(d[v],d[u]+w(u,v))$. Lưu đỉnh trước để khôi phục đường đi. Trọng số phải không âm.
+\begin{table}[H]\centering\caption{Mô phỏng Dijkstra từ DD01 theo km}
+\begin{tabularx}{\textwidth}{X c c c c}
+\toprule Bước & DD01 & DD02 & DD03 & DD04\\ \midrule
+Khởi tạo & 0 & $\infty$ & $\infty$ & $\infty$\\
+Xét DD01 & 0 & 2.5 & $\infty$ & $\infty$\\
+Xét DD02 & 0 & 2.5 & 4.3 & $\infty$\\
+Xét DD03 & 0 & 2.5 & 4.3 & $\infty$\\ \bottomrule
+\end{tabularx}\end{table}
+Đường đi DD01, DD02, DD03 dài 4.3 km, tổng thời gian 18 phút.
+\subsection{Lưu và đọc}
+Tệp \texttt{du\_lieu\_du\_lich.txt} chứa địa điểm và mỗi tuyến một lần. Khi đọc, chương trình dựng lại các đỉnh và cạnh từ dữ liệu trong tệp.
+\clearpage
+\section{CHƯƠNG TRÌNH VÀ GIAO DIỆN}
+Các tệp \texttt{structs.h}, \texttt{graph.cpp}, \texttt{traversal.cpp}, \texttt{search\_sort.cpp}, \texttt{file\_io.cpp} và \texttt{main.cpp} lần lượt hỗ trợ mô hình dữ liệu, quản lý đồ thị, duyệt, tìm kiếm và sắp xếp, lưu trữ và giao diện.
+\reportimage{screenshots/01_menu.png}{Menu chương trình}{fig:menu}
+\reportimage{screenshots/02_do_thi_mau.png}{Đồ thị mẫu trên console}{fig:sample}
+\reportimage{screenshots/06_dijkstra.png}{Kết quả Dijkstra}{fig:dijkstra}
+\clearpage
+\section{PHÂN TÍCH ĐỘ PHỨC TẠP}
+Gọi $V$ là số đỉnh, $E$ là số cạnh và $n$ là số phần tử sắp xếp.
+\begin{table}[H]\centering\caption{Độ phức tạp thời gian}
+\begin{tabularx}{\textwidth}{X l X}
+\toprule Thao tác & Big-O & Giải thích\\ \midrule
+Tìm mã & $O(V)$ & Duyệt mảng\\
+Thêm đỉnh & $O(V)$ & Kiểm tra trùng mã\\
+Thêm tuyến & $O(V+\deg(u))$ & Tìm mã và cạnh trùng\\
+Xóa đỉnh & $O(V+E)$ & Cập nhật danh sách kề\\
+BFS, DFS & $O(V+E)$ & Duyệt danh sách kề\\
+Liên thông & $O(V+E)$ & BFS trên các thành phần\\
+Selection Sort & $O(n^2)$ & Hai vòng lặp\\
+Dijkstra & $O(V^2+E)$ & Quét mảng chọn đỉnh\\ \bottomrule
+\end{tabularx}\end{table}
+Danh sách kề dùng $O(V+E)$ bộ nhớ theo quy mô đồ thị. BFS, DFS và Dijkstra cần $O(V)$ bộ nhớ phụ theo quy mô dữ liệu. Selection Sort dùng $O(1)$ bộ nhớ phụ khi sắp xếp tại chỗ và $O(V)$ cho bản sao dùng xếp hạng.
+\clearpage
+\section{KIỂM THỬ VÀ ĐÁNH GIÁ}
+Kiểm thử trên dữ liệu mẫu và các trường hợp dữ liệu sai. Kết quả quan sát được tổng hợp dưới đây.
+\begin{longtable}{l p{3.3cm} p{6cm}}
+\caption{Các ca kiểm thử theo ảnh minh chứng}\\
+\toprule Mã & Chức năng & Kết quả quan sát\\ \midrule\endfirsthead
+\toprule Mã & Chức năng & Kết quả quan sát\\ \midrule\endhead
+TC01 & Menu & Hiển thị các lựa chọn\\
+TC02 & Đồ thị mẫu & 4 đỉnh, 2 tuyến, DD04 cô lập\\
+TC03 & BFS & DD01, DD02, DD03\\
+TC04 & DFS & DD01, DD02, DD03\\
+TC05 & Liên thông & 2 thành phần\\
+TC06 & Dijkstra & 4.30 km qua DD02\\
+TC07 & Không có đường & Báo không có đường đến DD04\\
+TC08 & Tìm tên & Ho tìm được DD01\\
+TC09 & Top 3 & DD03, DD01, DD02\\
+TC10 & Tuyến trùng & Từ chối DD01--DD02\\
+TC11 & Mã sai & DD99 không tồn tại\\
+TC12 & Xóa đỉnh & DD02 và các cạnh liên quan biến mất\\
+TC13 & Trọng số âm & Từ chối tuyến\\
+TC14 & Thêm đỉnh & DD05 xuất hiện\\
+TC15 & Mã trùng & Từ chối DD05 lần hai\\
+TC16 & Thêm tuyến & DD03--DD04 xuất hiện hai phía\\
+TC17 & Xóa tuyến & DD01--DD02 biến mất\\
+TC18 & Lưu/đọc & Cả hai thao tác báo thành công\\ \bottomrule
+\end{longtable}
+\subsection{Ảnh minh chứng}
+\reportimage{screenshots/03_bfs.png}{Kết quả BFS}{fig:testbfs}
+\reportimage{screenshots/04_dfs.png}{Kết quả DFS}{fig:testdfs}
+\reportimage{screenshots/05_lien_thong.png}{Các thành phần liên thông}{fig:testcc}
+\reportimage{screenshots/07_khong_co_duong.png}{Trường hợp không có đường đi}{fig:testpath}
+\reportimage{screenshots/08_tim_kiem.png}{Tìm theo tên}{fig:testsearch}
+\reportimage{screenshots/09_selection_sort.png}{Xếp hạng địa điểm}{fig:testsort}
+\reportimage{screenshots/10_tuyen_trung.png}{Từ chối tuyến trùng}{fig:testdup}
+\reportimage{screenshots/11_ma_khong_ton_tai.png}{Mã không tồn tại}{fig:testid}
+\reportimage{screenshots/12_xoa_dia_diem.png}{Kết quả xóa địa điểm}{fig:testdel}
+\reportimage{screenshots/13_luu_doc.png}{Đồ thị sau thao tác lưu và đọc}{fig:testload}
+\reportimage{screenshots/14_tuyen_trung_am.png}{Từ chối trọng số âm}{fig:testneg}
+\reportimage{screenshots/15_them_dia_diem.png}{Thêm địa điểm}{fig:testadd}
+\reportimage{screenshots/16_ma_trung.png}{Từ chối mã trùng}{fig:testdupid}
+\reportimage{screenshots/17_them_tuyen.png}{Thêm tuyến}{fig:testedge}
+\reportimage{screenshots/18_xoa_tuyen.png}{Xóa tuyến}{fig:testdeledge}
+\reportimage{screenshots/19_luu_doc_thanh_cong.png}{Thông báo lưu và đọc}{fig:testsaveload}
+Ảnh thông báo lưu và đọc xác nhận thao tác thành công. Có thể kiểm tra sâu hơn bằng cách thay đổi đồ thị trong bộ nhớ sau khi lưu, đọc lại và so sánh dữ liệu.
+\clearpage
+\section*{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+\addcontentsline{toc}{section}{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+Chương trình đã cài đặt đồ thị vô hướng có trọng số bằng danh sách kề, hỗ trợ quản lý địa điểm và tuyến, BFS, DFS, tìm kiếm, Selection Sort và Dijkstra. Các ca kiểm thử minh họa hoạt động trên dữ liệu mẫu.
+
+Hạn chế gồm số đỉnh tối đa cố định và giao diện console. Hướng phát triển gồm quản lý lịch trình tham quan, dùng hàng đợi ưu tiên cho Dijkstra và bổ sung giao diện đồ họa.
+\clearpage
+\section*{TÀI LIỆU THAM KHẢO}
+\addcontentsline{toc}{section}{TÀI LIỆU THAM KHẢO}
+\begin{enumerate}
+\item Tài liệu Đề xuất 10 topic chi tiết CTDL\&GT V3.
+\item README và mã nguồn nhóm \url{https://github.com/tuaneeep/CTDL_Topic05_DuLich}.
+\end{enumerate}
+\end{document}
