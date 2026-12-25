@@ -102,7 +102,7 @@ Nên thử thêm mã không tồn tại, tuyến trùng, trọng số âm và đ
 
 ## Báo cáo
 
-Mở report.tex bằng XeLaTeX trên Overleaf. Giữ diagrams/ và screenshots/ cùng cấp với report.tex. Tải logo_hust.png vào thư mục gốc nếu muốn hiển thị logo trên bìa. Biên dịch lại để cập nhật mục lục và danh mục hình, bảng.
+Mở report.tex bằng XeLaTeX trên Overleaf. Giữ diagrams/ và screenshots/ cùng cấp với report.tex. Biên dịch lại để cập nhật mục lục và danh mục hình, bảng.
 
 ## Phân công
 
