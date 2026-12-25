@@ -92,6 +92,30 @@ bool themTuyen(DoThi& g, const string& maA, const string& maB, float khoangCach,
     return true;
 }
 
+static bool xoaNodeKe(DoThi& g, int u, int v) {
+    NodeKe* p = g.dsKe[u];
+    NodeKe* truoc = nullptr;
+    while (p) {
+        if (p->chiSoKe == v) {
+            if (truoc) truoc->next = p->next;
+            else g.dsKe[u] = p->next;
+            delete p;
+            return true;
+        }
+        truoc = p;
+        p = p->next;
+    }
+    return false;
+}
+
+bool xoaTuyen(DoThi& g, const string& maA, const string& maB) {
+    int u = timChiSoTheoMa(g, maA), v = timChiSoTheoMa(g, maB);
+    if (u < 0 || v < 0) return false;
+    bool a = xoaNodeKe(g, u, v);
+    bool b = xoaNodeKe(g, v, u);
+    return a && b;
+}
+
 bool xoaDiaDiem(DoThi& g, const string& maDD) {
     int idx = timChiSoTheoMa(g, maDD);
     if (idx == -1) {
@@ -171,4 +195,13 @@ void hienThiDoThi(const DoThi& g) {
         }
         cout << "\n";
     }
+}
+
+void giaiPhongDoThi(DoThi& g) {
+    for (int i = 0; i < g.soDiem; ++i) {
+        NodeKe* p = g.dsKe[i];
+        while (p) { NodeKe* next = p->next; delete p; p = next; }
+        g.dsKe[i] = nullptr;
+    }
+    g.soDiem = 0;
 }
